@@ -1,0 +1,226 @@
+/* 1. GLOBAL & PAGE LAYOUT SETTINGS */
+body {
+    background-color: #f3f3f3;            /* Colour for the background of the whole webpage*/              
+    margin: 0;                              /* Creates space innside the container: here taken 0 to strip away any default space taken so that content touches the very edges of screen cleanly..*/
+    padding: 0;                             /* Pushes things away on the outer side of the container: hrere clears out any default inner spacing..*/
+    font-family: Arial, sans-serif;         /* Browser will use this first if Arial is installed in user's laptop, backup option: Sans serif*/
+}
+
+.page-wrapper {
+    background-color: #ffffff;          /* Colour of the full webpage*/
+    width: 100%;                          /* Allows container element to expand horizontally to fill screen(mobile/laptop) on smmall viewports (Mobile responsiveness)*/
+    max-width: 2000px;                    /* Removed here coz we dont want to restrict the max width of our layout content(page) from stretching too far apart..*/
+                                          /* EDIT: Added again coz image was stretching weirdly otherwise*/
+    margin: 0 auto;                       /* (0) Zero margin on top and bottom; (auto) automatic margins on left and right: Calculates how much empty space if left on screen(after max-width) & splits it perfectly in half to push the container into exact center of screen*/  
+    box-shadow : 0px 0px 15px rgba(0, 0, 0, 0.05);        /*0px: Horizontal offset; moves shadow left or right means it stays centered.. 0px: Vertical offset; moves shadow up or down means it doesn't lean down; 15px: Blur radius; how blurry & soft the shadow looks*/
+                                          /* rgba(): Colour transparency; 0, 0, 0 is color black .. 0.05 means 5% visibility(95% transparent) */       
+    overflow: hidden;                     /* chops off and hides any image, background-color,or text inside the container whiich spills outside its boundaries accidently.. */
+}                                         /* extremely useful when you give your webpage rounded corners so images don't bleed past those corners..*/
+
+/* 2. NAVIGATION HEADER AREA */
+.header-wrapper {
+    background-color: #f6e8e8; 
+    width: 100%;
+}
+
+.navbar-container {
+    width: 100%;
+    padding: 30px /*top and bottom*/ 40px /*left and right*/;                   /*responsible for height of navbar too*/                 
+    box-sizing: border-box;                 /* Makes the 40px padding work ensuring it pushes content inward rather than stretching your whole header layout out wider than the container..*/
+    display: flex;                          /* Turns on(turns on Flexbox) the power to line up two items horizontally or vertically which are further styled specifically using justify-content and align-items..*/
+    justify-content: space-between;         /*Controls horizontal spacing(left to right) of the flexbox made like above one.. spaces-between pushes the logo to far left and links to the far right..*/
+    align-items: center;                    /*Controls vertical alignment(top to bottom)..center lines up the middle of logo with middle of text links*/
+}
+
+.navbar-links { 
+    display: flex;                          /* Organizes all links inline into one row format but here its doing something else i.e. its turning on flexbox to control gap inside layout container */
+    gap: 45px;                              /* Forces strict 45px cushion of air between each individual text link so they don't mash together */
+} 
+
+.navbar-links a {
+    text-decoration: none;                   /*To remove the underline from the text */
+    color: #666666;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-links a.active {
+    color: #dc245c;
+}
+
+.navbar-links a:hover {
+    color: rgb(156, 214, 109);
+}
+
+/* 3. HERO IMAGE SECTION & BADGE RING */
+.hero-section {
+    background-image: url("https://freewebsitetemplates.com/preview/frozenyogurtshop/images/bg-home.jpg");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 480px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 50px 70px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.badge-ring {
+    border: 8px solid #a3b827; 
+    border-radius: 50%;
+    padding: 4px;
+    display: inline-block;
+    margin-right: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.simple-badge {
+    background-color: #dc245c; 
+    color: white;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.simple-badge div {
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* 4. MIDDLE PROMO BANNER SECTION */
+.promo-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 60px;
+    background-color: #f6e8e8;
+}
+
+.promo-content {
+    max-width: 50%;
+}
+
+.promo-subtitle {
+    color: #999999;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.promo-title {
+    color: #dc245c;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.promo-text {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.promo-image-box img {
+    max-height: 160px;
+}
+
+/* 5. LARGE OLIVE-YELLOW MENU STRIP */
+.menu-footer-banner {
+    background-color: #a3b827;
+    display: flex;
+    justify-content: space-around;
+    padding: 35px 20px;
+}
+
+.footer-menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-menu-item a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 6. BASE PINK SOCIAL FOOTER BANNER */
+.base-footer-banner {
+    background-color: #dc245c;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.soc-icon {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.copyright-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* 
+.icon-link {
+    display: block;
+    width: 80px;
+    height: 44px;
+    margin: 0 auto 22px;
+    background-image: url('https://freewebsitetemplates.com');
+    background-repeat: no-repeat;
+}
+
+.icon-link.product  { background-position: 0 -372px; }
+.icon-link.story    { background-position: 0 -438px; }
+.icon-link.flavors  { background-position: 0 -504px; }
+.icon-link.location { background-position: 0 -570px; }
+
+
+.soc-icon {
+    display: block;
+    width: 30px;
+    height: 30px;
+    background-image: url('https://freewebsitetemplates.com');
+    background-repeat: no-repeat;
+    transition: opacity 0.2s ease;
+}
+
+.soc-icon:hover {
+    opacity: 0.85;
+}
+
+.icon-facebook  { background-position: 0 0; }
+.icon-twitter   { background-position: -30px 0; }
+.icon-google    { background-position: -60px 0; }
+.icon-pinterest { background-position: -90px 0; } */
