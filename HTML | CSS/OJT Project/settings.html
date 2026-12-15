@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Settings </title>
+    <link rel = "stylesheet" href = "style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1> Quick bills & credit book </h1>
+        <p>for small kirana shops</p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Bill</a></li>
+            <li><a href="items.html">Items</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section id = "settings-tab">
+            <h2> Settings </h2>
+
+            <form>
+                <fieldset>
+                    <legend>Shop Profile</legend>
+                    <div>
+                        <label for = "set-shop-name"> Shop's Name : </label>
+                        <input type = "text" id = "set-shop-name" value = "Sharma Kirana" required>
+                    </div>
+                    <div>
+                        <label for = "set-owner-name"> Owner's Name : </label>
+                        <input type = "text" id = "set-owner-name" value = "Ajay Sharma" required>
+                    </div>
+                    <div>
+                        <label for = "set-phone"> Phone No. : </label>
+                        <input type = "tel" id = "set-phone" pattern="[0-9]{10}" value = "9876543210" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Payments </legend>
+                    <div>
+                        <p><strong>Do you give udhaar?</strong></p>
+                        <div class="choice">
+                            <input type="radio" id="udhaar-yes" name="udhaar" value="yes">
+                            <label for="udhaar-yes">Yes</label>
+                            <input type="radio" id="udhaar-no" name="udhaar" value="no" checked>
+                            <label for="udhaar-no">No</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="qr">Payment QR Image : </label>
+                        <input type="file" id="qr" name="qr" accept="image/*">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Look and Feel </legend>
+                    <div class="choice">
+                        <input type="radio" id="theme-green" name="theme" value="green" checked>
+                        <label for="theme-green">Green</label>
+                    
+                        <input type="radio" id="theme-brown" name="theme" value="brown">
+                        <label for="theme-brown">Brown</label>
+                    </div>
+                    <div>
+                        <label for="lang"> Language : </label>
+                        <select id="lang" name="lang">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="kn">Kannada</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Dashboard Cards </legend>
+                    
+                    <div class="choice">
+                        <input type="checkbox" id="set-w-sales" name="widgets" value="sales" checked>
+                        <label for="set-w-sales">Today's sales</label>
+
+                        <input type="checkbox" id="set-w-stock" name="widgets" value="lowstock" checked>
+                        <label for="set-w-stock">Low stock</label>
+
+                        <input type="checkbox" id="set-w-disc" name="widgets" value="discount">
+                        <label for="set-w-disc">Discounts given</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Backup</legend>
+                    <button type="button">Export backup</button>
+                    <button type="button">Import backup</button>
+                </fieldset>
+                
+                <button type="submit"> Save Changes </button>
+            </form>
+        </section>
+
+    </main>
+
+    <script src = "app.js"></script>
+
+</body>
+
+</html>

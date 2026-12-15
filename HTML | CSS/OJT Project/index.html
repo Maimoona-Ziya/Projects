@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bill Screen </title>
+    <link rel = "stylesheet" href = "style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1> Quick bills & credit book </h1>
+        <p>for small kirana shops</p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" aria-current="page">Bill</a></li>
+            <li><a href="items.html">Items</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    </header>
+
+    <main>
+    <section id="bills-tab">
+        <h2>New bill</h2>
+
+        <div class="pick">
+            <input type="search" id="item-search" placeholder="Search item">
+
+            <div class="tiles">
+                <button type="button" class="tile" data-name="Milk" data-price="27"> Milk - 500ml <span>₹27</span></button>
+                <button type="button" class="tile" data-name="Salt" data-price="28"> Salt - 1kg <span>₹28</span></button>
+                <button type="button" class="tile" data-name="Sugar" data-price="48"> Sugar - 1kg <span>₹48</span></button>
+                <button type="button" class="tile" data-name="Tea-powder" data-price="20"> Tea - 100g <span>₹20</span></button>
+                <button type="button" class="tile" data-name="Coffee" data-price="2"> Coffee sachet - 2g <span>₹2</span></button>
+                <button type="button" class="tile" data-name="Namkeen" data-price="55"> Namkeen - 200g <span>₹55</span></button>
+                <button type="button" class="tile" data-name="Biscuit" data-price="10"> Biscuit <span>₹10</span></button>
+                <button type="button" class="tile" data-name="Atta" data-price="52"> Atta - 1kg <span>₹52</span></button>
+                <button type="button" class="tile" data-name="Bread" data-price="40"> Bread <span>₹40</span></button>
+                <button type="button" class="tile" data-name="Maggi" data-price="15"> Maggi - Small pack <span>₹15</span></button>
+                <button type="button" class="tile" data-name="Egg" data-price="8"> Egg <span>₹8</span></button>
+                <button type="button" class="tile" data-name="Sunflower-Oil" data-price="140"> Sunflower Oil - 1L <span>₹140</span></button>
+            </div>
+
+        </div>
+
+        <div class="bill-panel">
+        <table>
+            <thead>
+                <tr><th>Item</th><th>Qty</th><th>Amount</th></tr>
+            </thead>
+            
+            <tbody>
+                <tr><td>Milk - 500ml</td><td>2</td><td>₹54</td></tr>
+                <tr><td>Bread</td><td>1</td><td>₹40</td></tr>
+                <tr><td>Egg</td><td>6</td><td>₹48</td></tr>
+                <tr><td>Sugar - 1kg</td><td>1</td><td>₹48</td></tr>
+            </tbody>
+        </table>
+
+        <button type="button" id="discount-btn">+ Discount</button>
+
+        <div class="discount-row">
+            <label for="discount-type">Type</label>
+            <select id="discount-type" name="discountType">
+                <option value="rs">₹</option>
+                <option value="pct">%</option>
+            </select>
+            <label for="discount-value">Discount</label>
+            <input type="number" id="discount-value" name="discountValue" min="0" value="0">
+        </div>
+        
+        <p class="total">Total: <strong id="total">₹190</strong></p>
+
+        <div class="actions">
+            <button type="button" id="paid-btn">Paid</button>
+            <button type="button" id="qr-btn">Show QR</button>
+        </div>
+        
+        </div>
+        
+    </section>
+    
+    </main>
+
+</body>
+
+</html>

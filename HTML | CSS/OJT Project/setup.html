@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> One-time Setup </title>
+    <link rel = "stylesheet" href = "style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1> Quick bills & credit book </h1>
+        <p>for small kirana shops</p>
+    </header>
+
+    <main>
+        <form>
+            <h2> Setup </h2>
+            <div>
+                <label for = "shop-name"> Shop's Name : </label>
+                <input type = "text" id = "shop-name" placeholder = "Enter your shop's name" required>
+            </div>
+            <div>
+                <label for = "owner-name"> Owner's Name : </label>
+                <input type = "text" id = "owner-name" placeholder = "Enter your owner's name" required>
+            </div>
+            <div>
+                <label for = "phone"> Phone No. : </label>
+                <input type = "tel" id = "phone" pattern="[0-9]{10}" placeholder = "Enter your phone no." required>
+            </div>
+            
+            <fieldset>
+                <legend>Do you give udhaar?</legend>
+                <div class="choice">
+                    <input type="radio" id="udhaar-yes" name="udhaar" value="yes">
+                    <!-- name is the group or field name used when submitting data -->
+                    <label for="udhaar-yes">Yes</label>
+                    <!-- Both have same name so picking one unpicks the other (Radios with the same name become "pick one") -->
+                    <input type="radio" id="udhaar-no" name="udhaar" value="no" checked>                  <!-- Checked makes one the default -->
+                    <label for="udhaar-no">No</label>
+                    <!-- Radio and checkbox: you must write value. The user doesn't type anything here, they only tick a box, so value="yes" is what gets sent when that option is picked -->
+                </div>
+            </fieldset>
+
+            <button type="submit"> Start </button>
+
+        </form>
+    
+    </main>
+
+</body>
+
+</html>

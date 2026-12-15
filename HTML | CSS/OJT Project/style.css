@@ -1,0 +1,248 @@
+/* ---------- 1. Palette and reset ---------- */
+:root{
+  --green:#2d6a4f;  
+  --green-light:#d8f3dc;
+  --yellow:#f4b400;
+  --brown:#5c4033;  
+  --brown-light:#efe6dc;
+  --red:#b23a2e;
+}
+
+
+*{ box-sizing:border-box;
+ }
+
+
+body{
+  margin:0;
+  font-family:'Mukta', sans-serif;
+  font-size:1.05rem;
+  background:var(--brown-light);
+  color:var(--brown);
+}
+
+main{ max-width:900px;
+     margin:0 auto;
+     padding:16px;
+}
+
+h2{ margin:0 0 12px;
+}
+
+/* ---------- 2. Header and nav ---------- */
+header{ background:var(--green);
+     color:#fff;
+     padding:12px 16px 0;
+}
+
+header h1{ margin:0;
+     font-size:1.5rem;
+     font-weight:800;
+}
+
+header p{ margin:0 0 8px;
+     opacity:.85;
+}
+
+nav ul{ display:flex;
+     gap:4px; list-style:none;
+     margin:0;
+     padding:0;
+}
+
+nav a{
+  display:block; 
+  padding:12px 16px;
+  color:#fff; 
+  text-decoration:none; 
+  font-weight:600;
+  border-radius:8px 8px 0 0;
+}
+
+nav a:hover{ background:var(--green-light); 
+    color:var(--brown); 
+}
+
+nav a[aria-current="page"]{ background:var(--brown-light); 
+    color:var(--brown); 
+}
+
+/* ---------- 3. Buttons and inputs ---------- */
+button, input, select, textarea{
+  font:inherit; color:inherit;
+  padding:10px 14px;
+  border:2px solid var(--brown);
+  border-radius:8px;
+  background:#fff;
+}
+button{ cursor:pointer; 
+    font-weight:600; 
+}
+
+button:active{ 
+    transform:scale(.97); 
+}
+button[type="submit"], #paid-btn{
+  background:var(--green); 
+  border-color:var(--green); 
+  color:#fff;
+}
+
+input:focus-visible, button:focus-visible, select:focus-visible{
+   outline:3px solid var(--yellow);
+   outline-offset:2px;
+}
+
+input[type="radio"], input[type="checkbox"]{ 
+    accent-color:var(--green); 
+}
+
+/* ---------- 4. Forms (setup, settings, items) ---------- */
+form div{ display:flex; 
+    flex-direction:column; 
+    gap:4px; 
+    margin-bottom:12px; 
+}
+
+.choice{ flex-direction:row; 
+    align-items:center; 
+    gap:10px; 
+    flex-wrap:wrap; 
+}
+
+fieldset{
+  border:2px solid var(--brown); 
+  border-radius:12px;
+  padding:12px 16px; 
+  margin:0 0 16px; background:#fff8;
+}
+legend{ font-weight:800; 
+    padding:0 8px; 
+}
+
+/* ---------- 5. Bill screen ---------- */
+
+.pick input{ width:100%; 
+    margin-bottom:12px; 
+}
+
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(110px,1fr));
+  gap:8px; 
+  margin-bottom:16px;
+}
+.tile{
+  min-height:64px; 
+  text-align:center;
+  background:#fff;
+}
+.tile span{ display:block; 
+    color:var(--green); 
+    font-weight:800; 
+}
+
+.tile:active{ background:var(--yellow); 
+}
+
+.bill-panel{
+  background:#fff; 
+  border:2px solid var(--brown);
+  border-radius:12px; 
+  padding:12px;
+}
+
+table{ width:100%; 
+    border-collapse:collapse; 
+    margin-bottom:12px; 
+}
+
+th, td{ padding:8px; 
+    text-align:left; 
+    border-bottom:1px dashed var(--brown);
+}
+
+th:last-child, td:last-child{ 
+    text-align:right; 
+}
+
+.discount-row{
+  display:flex;            
+  flex-direction:row;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.actions{
+  display:flex;            
+  gap:8px;
+}
+
+.discount-row input{ width:110px; }
+
+.total{
+  font-size:2rem;
+  text-align:right;
+  margin:8px 0;
+  background:var(--yellow);
+  padding:8px 12px; border-radius:8px;
+}
+
+.actions button{ flex:1;
+    padding:14px; 
+}
+
+/* ---------- 6. Dashboard ---------- */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:#fff;
+  border:2px solid var(--brown);
+  border-radius:12px;
+  padding:16px;
+}
+
+.card h3{ margin:0;
+     font-size:1rem;
+}
+
+.card p{ margin:4px 0 0; 
+    font-size:1.8rem; 
+    font-weight:800; 
+    color:var(--green); }
+
+.card.warn p{ color:var(--red);
+ }
+
+/* ---------- 7. Wider screens ---------- */
+@media (min-width:768px){
+  #bills-tab{ display:grid;
+  grid-template-columns:1.4fr 1fr; 
+  gap:16px;
+  align-items:start; 
+}
+
+  #bills-tab h2{ grid-column:1 / -1; }
+}
+
+/* ---------- 8. Items page ---------- */
+#item-filter{ width:100%; 
+    margin-bottom:12px; 
+}
+
+td input{ width:90px; 
+    padding:6px 8px; 
+}
+
+
+/* ---------- 9. Print receipt ---------- */
+@media print{
+  header, .tiles, .actions, .pick input, .discount-row, #discount-btn{ display:none; }
+  body{ background:#fff; }
+}
+
+

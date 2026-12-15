@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Items </title>
+    <link rel = "stylesheet" href = "style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1> Quick bills & credit book </h1>
+        <p>for small kirana shops</p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Bill</a></li>
+            <li><a href="items.html" aria-current="page">Items</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section id="items-tab">
+            <h2>Items</h2>
+            
+            <input type="search" id="item-filter" placeholder="Search your items" aria-label="Search items">
+
+            <table>
+                <thead>
+                    <tr><th>Item</th><th>Price</th><th>Stock</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Milk 500ml</td>
+                        <td><input type="number" value="30" min="0" aria-label="Price of Milk"></td>
+                        <td>40</td>
+                        <td><button type="button">✕</button></td>
+                    </tr>
+                    <tr>
+                        <td>Biscuit</td>
+                        <td><input type="number" value="10" min="0" aria-label="Price of Biscuit"></td>
+                        <td>30</td>
+                        <td><button type="button">✕</button></td>
+                    </tr>
+                    <tr>
+                        <td>Bread</td>
+                        <td><input type="number" value="40" min="0" aria-label="Price of Bread"></td>
+                        <td>20</td>
+                        <td><button type="button">✕</button></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <form>
+                <fieldset>
+                    <legend>Add one item</legend>
+                    <div>
+                        <label for="item-name">Item name</label>
+                        <input type="text" id="item-name" name="itemName" required>
+                    </div>
+                    <div>
+                        <label for="item-price">Price (₹)</label>
+                        <input type="number" id="item-price" name="itemPrice" min="0" required>
+                    </div>
+                    <div>
+                        <label for="item-stock">Stock (optional)</label>
+                        <input type="number" id="item-stock" name="itemStock" min="0">
+                    </div>
+                    
+                    <button type="submit">Add item</button>
+                
+                </fieldset>
+            </form>
+
+            <form>
+                <fieldset>
+                    <legend>Add many items</legend>
+                    <div>
+                        <label for="bulk">One item per line: name, price</label>
+                        <textarea id="bulk" rows="6" placeholder="Milk 500ml, 27"></textarea>
+                    </div>
+                    <div class="actions">    
+                        <button type="button">Add all</button>
+                        <button type="button">Load common items</button>
+                    </div>
+
+                </fieldset>
+            </form>
+            
+        </section>
+    
+    </main>
+
+    <script src = "app.js"></script>
+
+</body>
+</html>
